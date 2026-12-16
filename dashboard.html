@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SKILLLOOP | Student Workspace</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span><span>SKILLLOOP</span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav id="mainNav">
+        <button class="nav-item active" data-view="overview">▦ <span>Overview</span></button>
+        <button class="nav-item" data-view="explore">⌕ <span>Explore students</span></button>
+        <button class="nav-item" data-view="connections">♧ <span>Connections</span></button>
+        <button class="nav-item" data-view="messages">✉ <span>Messages</span></button>
+        <button class="nav-item" data-view="meetings">◷ <span>Meetings</span></button>
+        <button class="nav-item" data-view="leaderboard">★ <span>Leaderboard</span></button>
+        <button class="nav-item" data-view="profile">◉ <span>My profile</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="signed-in"><span class="avatar" id="sideAvatar">S</span><div><b id="sideName">Student</b><small id="sideCollege">College</small></div></div>
+        <button class="nav-item logout" id="logoutBtn">↪ <span>Log out</span></button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar"><div><span class="eyebrow">STUDENT LEARNING NETWORK</span><h1 id="pageTitle">Your learning space</h1></div><div class="top-user"><span class="avatar" id="topAvatar">S</span><span id="topName">Student</span></div></header>
+      <div id="notice" class="notice" role="status"></div>
+
+      <section class="view active" id="view-overview">
+        <div class="welcome-card"><div><span class="eyebrow light">WELCOME TO YOUR COMMUNITY</span><h2>Keep learning. Keep sharing.</h2><p>Build useful skills by learning from students around you.</p><button class="btn btn-light" data-go="explore">Find students <span>→</span></button></div><div class="welcome-art">S<span>+</span></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><small>Learning credits</small><strong id="creditCount">0</strong><span>Earned through confirmed sessions</span></article>
+          <article class="stat-card"><small>Achievement level</small><strong id="levelCount">Starter</strong><span id="nextLevel">Your journey starts here</span></article>
+          <article class="stat-card"><small>Skills teaching</small><strong id="teachCount">0</strong><span>Skills on your profile</span></article>
+          <article class="stat-card"><small>Skills learning</small><strong id="learnCount">0</strong><span>Skills you want to explore</span></article>
+        </div>
+        <div class="section-heading"><div><span class="eyebrow">GET STARTED</span><h2>Your next steps</h2></div></div>
+        <div class="quick-grid">
+          <button class="quick-card" data-go="profile"><b>01</b><strong>Complete your profile</strong><span>Tell students what you can teach and learn.</span></button>
+          <button class="quick-card" data-go="explore"><b>02</b><strong>Find your learning partner</strong><span>Discover students with complementary skills.</span></button>
+          <button class="quick-card" data-go="meetings"><b>03</b><strong>Plan a learning session</strong><span>Arrange a time and learn together online.</span></button>
+        </div>
+      </section>
+
+      <section class="view" id="view-explore">
+        <div class="section-heading"><div><span class="eyebrow">DISCOVER YOUR COMMUNITY</span><h2>Explore students</h2><p>Search by name, college, or skill.</p></div></div>
+        <div class="search-row"><input id="studentSearch" placeholder="Try Python, UI design, communication..." /><button class="btn" id="searchBtn">Search</button></div>
+        <div class="filter-row"><label>I'm looking for <select id="searchMode"><option value="all">All students</option><option value="teach">Someone who can teach me</option><option value="learn">Someone who wants to learn my skills</option></select></label></div>
+        <div id="studentResults" class="people-grid"><div class="empty-state">Loading student community...</div></div>
+      </section>
+
+      <section class="view" id="view-connections">
+        <div class="section-heading"><div><span class="eyebrow">YOUR NETWORK</span><h2>Connections</h2><p>Accept requests to unlock private chat and meeting planning.</p></div></div>
+        <h3 class="subheading">Requests received</h3><div id="receivedRequests" class="people-grid"></div>
+        <h3 class="subheading">Requests sent</h3><div id="sentRequests" class="people-grid"></div>
+        <h3 class="subheading">Your connections</h3><div id="myConnections" class="people-grid"></div>
+      </section>
+
+      <section class="view" id="view-messages">
+        <div class="section-heading"><div><span class="eyebrow">PRIVATE CONVERSATIONS</span><h2>Messages</h2><p>Messaging is available only after a connection is accepted.</p></div></div>
+        <div class="chat-layout"><div class="chat-list" id="chatList"><div class="empty-state">Your accepted connections will appear here.</div></div><div class="chat-panel"><div class="chat-heading" id="chatHeading">Choose a connection to chat</div><div class="messages" id="messageList"></div><form id="messageForm" class="message-form"><input id="messageInput" placeholder="Write a message..." maxlength="1500" disabled><button class="btn" id="sendMessageBtn" disabled>Send</button></form></div></div>
+      </section>
+
+      <section class="view" id="view-meetings">
+        <div class="section-heading"><div><span class="eyebrow">LEARN TOGETHER</span><h2>Meetings & sessions</h2><p>Schedule online learning sessions with your accepted connections.</p></div></div>
+        <div class="meeting-create card"><h3>Plan a session</h3><form id="meetingForm" class="form-grid"><label>Connection<select id="meetingPartner" required><option value="">Choose a connection</option></select></label><label>Skill / topic<input id="meetingTopic" required maxlength="80" placeholder="e.g. Introduction to Python"></label><label>Date<input id="meetingDate" type="date" required></label><label>Time<input id="meetingTime" type="time" required></label><button class="btn" type="submit">Send meeting request</button></form></div>
+        <div class="section-heading compact"><div><h3>Your meeting requests</h3></div></div><div id="meetingList" class="stack-list"></div>
+      </section>
+
+      <section class="view" id="view-leaderboard">
+        <div class="section-heading"><div><span class="eyebrow">CELEBRATING SHARED LEARNING</span><h2>Community leaderboard</h2><p>Credits are earned only when both students confirm a completed learning session.</p></div></div>
+        <div class="level-guide"><div><b>Silver</b><strong>50 credits</strong></div><div><b>Gold</b><strong>500 credits</strong></div><div><b>Platinum</b><strong>5,000 credits</strong></div></div>
+        <div id="leaderboardList" class="stack-list"></div>
+      </section>
+
+      <section class="view" id="view-profile">
+        <div class="section-heading"><div><span class="eyebrow">YOUR STUDENT IDENTITY</span><h2>My profile</h2><p>Help other students understand what you can share and what you want to learn.</p></div></div>
+        <form id="profileForm" class="card profile-form">
+          <div class="form-grid"><label>Full name<input id="profileFullName" required maxlength="70"></label><label>College<input id="profileCollege" required maxlength="100"></label><label>Experience level<select id="profileExperience"><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select></label><label>Availability<input id="profileAvailability" maxlength="100" placeholder="e.g. Weekdays after 5 PM"></label><label class="wide">Short introduction<textarea id="profileBio" rows="3" maxlength="350" placeholder="A little about your interests..."></textarea></label><label class="wide">Skills I can teach <small>Separate skills with commas</small><input id="skillsTeach" placeholder="Python, Canva, C programming"></label><label class="wide">Skills I want to learn <small>Separate skills with commas</small><input id="skillsLearn" placeholder="UI design, public speaking"></label></div>
+          <button class="btn" type="submit">Save profile</button>
+        </form>
+        <div class="danger-zone card"><div><h3>Community safety</h3><p>You can report a user from their profile card. Blocking and reporting are private.</p></div><button class="btn btn-outline" data-go="connections">Manage connections</button></div>
+      </section>
+    </main>
+  </div>
+  <div id="modal" class="modal"><div class="modal-card"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></div></div>
+  <script type="module" src="dashboard.js"></script>
+</body>
+</html>

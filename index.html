@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SKILLLOOP | Learn. Share. Grow.</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+<header class="navbar">
+    <a href="#" class="logo">SKILL<span>LOOP</span></a>
+
+    <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#explore">Explore Skills</a>
+        <a href="#how">How It Works</a>
+        <a href="#about">About</a>
+    </nav>
+
+    <div class="nav-actions">
+        <button class="login-btn" id="loginBtn">Log In</button>
+        <button class="primary-btn" id="signupBtn">Get Started</button>
+    </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+    <div class="hero-content">
+        <span class="eyebrow">A COMMUNITY THAT LEARNS TOGETHER</span>
+        <h1>Learn a skill.<br>Share a skill.<br><span>Grow together.</span></h1>
+        <p>Connect with fellow college students, exchange knowledge and build skills through peer-to-peer learning.</p>
+        <button class="primary-btn hero-button" id="heroSignup">Join SKILLLOOP</button>
+    </div>
+
+    <div class="hero-visual">
+        <div class="floating-card card-one">
+            <span>💻</span>
+            <div><strong>Programming</strong><small>Learn together</small></div>
+        </div>
+        <div class="hero-circle">
+            <div class="circle-inner">S</div>
+        </div>
+        <div class="floating-card card-two">
+            <span>🎨</span>
+            <div><strong>Creative Design</strong><small>Share your talent</small></div>
+        </div>
+    </div>
+</section>
+
+
+<section class="intro section" id="about">
+    <span class="eyebrow">WHY SKILLLOOP?</span>
+
+    <h2>Your skills have value.<br>So does your knowledge.</h2>
+
+    <p>
+        Not every lesson needs a classroom. Learn directly from
+        students who know what you want to learn, and share what
+        you know with others.
+    </p>
+
+    <p class="founder-credit">
+        Founded by <strong>Kanishka Balasubramanian</strong>
+    </p>
+</section>
+
+
+<section class="section explore-section" id="explore">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">DISCOVER SOMETHING NEW</span>
+            <h2>Explore skills</h2>
+        </div>
+        <p>Find your next learning opportunity.</p>
+    </div>
+
+    <div class="skills-grid">
+        <article class="skill-card">
+            <div class="skill-icon">💻</div>
+            <h3>Programming</h3>
+            <p>C++, Python, Web Development and more.</p>
+        </article>
+        <article class="skill-card">
+            <div class="skill-icon">🎨</div>
+            <h3>Design & Creativity</h3>
+            <p>Graphic Design, UI/UX and Illustration.</p>
+        </article>
+        <article class="skill-card">
+            <div class="skill-icon">📊</div>
+            <h3>Professional Skills</h3>
+            <p>Communication, Excel and Presentation.</p>
+        </article>
+        <article class="skill-card">
+            <div class="skill-icon">🎬</div>
+            <h3>Media & Content</h3>
+            <p>Photography, Editing and Content Creation.</p>
+        </article>
+    </div>
+</section>
+
+<section class="section how-section" id="how">
+    <span class="eyebrow">SIMPLE BY DESIGN</span>
+    <h2>How SKILLLOOP works</h2>
+
+    <div class="steps-grid">
+        <article><span>01</span><h3>Create your profile</h3><p>Tell the community what you know and what you want to learn.</p></article>
+        <article><span>02</span><h3>Discover & connect</h3><p>Find students with skills that match your interests.</p></article>
+        <article><span>03</span><h3>Learn together</h3><p>Connect and arrange learning sessions with each other.</p></article>
+        <article><span>04</span><h3>Grow your reputation</h3><p>Earn learning credits as you complete sessions.</p></article>
+    </div>
+</section>
+
+<section class="final-cta">
+    <span class="eyebrow">YOUR NEXT SKILL STARTS HERE</span>
+    <h2>Knowledge grows<br>when it is shared.</h2>
+    <button class="primary-btn" id="bottomSignup">Create Your Account</button>
+</section>
+</main>
+
+<footer>
+    <a href="#" class="logo">SKILL<span>LOOP</span></a>
+    <p>Learn together. Grow together.</p>
+    <small>© 2026 SKILLLOOP. All rights reserved.</small>
+</footer>
+
+<div class="auth-modal" id="authModal">
+    <div class="auth-box">
+        <button class="close-btn" id="closeAuth" type="button">×</button>
+
+        <div id="registerSection">
+            <h2>Join SKILLLOOP</h2>
+            <p>Create your student account</p>
+            <form id="registerForm">
+                <input type="text" id="fullName" placeholder="Full Name" required>
+                <input type="email" id="registerEmail" placeholder="Email Address" required>
+                <input type="text" id="college" placeholder="College Name" required>
+                <input type="password" id="registerPassword" placeholder="Create Password (6 characters minimum)" minlength="6" required>
+                <button type="submit" class="primary-btn">Create Account</button>
+            </form>
+            <p id="registerMessage" class="form-message"></p>
+            <p class="switch-auth">Already registered? <a href="#" id="showLogin">Log in</a></p>
+        </div>
+
+        <div id="loginSection" hidden>
+            <h2>Welcome Back</h2>
+            <p>Log in to your SKILLLOOP account</p>
+            <form id="loginForm">
+                <input type="email" id="loginEmail" placeholder="Email Address" required>
+                <input type="password" id="loginPassword" placeholder="Password" required>
+                <button type="submit" class="primary-btn">Log In</button>
+            </form>
+            <p id="loginMessage" class="form-message"></p>
+            <p class="switch-auth">New here? <a href="#" id="showRegister">Create an account</a></p>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="script.js"></script>
+</body>
+</html>
